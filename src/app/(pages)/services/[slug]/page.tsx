@@ -1,17 +1,14 @@
+import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/app/components";
 import fetchData from "@/app/utils/fetchData";
-import ContentPage from "./ContentPage";
-import { notFound } from "next/navigation";
-
-type ServicesPageResponse = {
-  data?: Array<Record<string, unknown>> | null;
-};
+import ContentPage, { type ServicePageData } from "./ContentPage";
 
 type ServicesMetadata = {
   data: {
     meta_title: string;
     meta_description: string;
     hero_image: string;
+    hero_title: string;
   }[];
 };
 
@@ -51,9 +48,11 @@ export default async function ServicesPage({
     `&populate[faq][populate]=*` +
     `&populate[seo_block][populate]=*` +
     `&populate[gallery][populate]=*` +
+    `&populate[InfoBlockList][populate]=*` +
     `&populate[hero_background][populate]=*`;
 
-  const page = await fetchData<ServicesPageResponse>(url);
+  const page = await fetchData<ServicePageData>(url);
+  const title = page?.data?.[0]?.hero_title;
 
   if (!page?.data?.[0]) {
     return notFound();
@@ -65,10 +64,10 @@ export default async function ServicesPage({
         <Breadcrumbs
           secondLink="/services"
           secondLabel="Услуги"
-          thirdLabel="Терапия"
+          thirdLabel={title}
         />
       </div>
-      <h1 className="visually-hidden">Терапия</h1>
+      <h1 className="visually-hidden">{title}</h1>
       <ContentPage data={page} />
     </main>
   );
