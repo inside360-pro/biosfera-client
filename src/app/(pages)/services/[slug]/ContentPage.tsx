@@ -222,7 +222,9 @@ export default function ContentPage({ data }: { data: ServicePageData }) {
                 // biome-ignore lint/security/noDangerouslySetInnerHtml: заголовок приходит из CMS
                 dangerouslySetInnerHTML={{ __html: includesTitle }}
               />
-              <p>{hero?.includes_description ?? ""}</p>
+              {hero?.includes_description ? (
+                <p>{hero.includes_description}</p>
+              ) : null}
             </header>
 
             <ul className={styles.includes__list}>
